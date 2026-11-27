@@ -58,6 +58,14 @@ services:
       SERVER_PORT: 8080
     ports: ["8081:8080"]
 
+  recording-management-service:
+    <<: *service-defaults
+    build: ./recording-management-service
+    environment:
+      <<: *common-env
+      SERVER_PORT: 8080
+    ports: ["8082:8080"]
+
 volumes:
   pgdata:
   rabbitdata:
