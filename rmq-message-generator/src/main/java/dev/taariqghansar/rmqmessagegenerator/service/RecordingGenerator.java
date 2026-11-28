@@ -12,7 +12,7 @@ import java.util.concurrent.ThreadLocalRandom;
 @Slf4j
 @Service
 @RequiredArgsConstructor
-public class RandomGenerator {
+public class RecordingGenerator {
 
     private final RecordingEventService recordingEventService;
 
@@ -39,6 +39,5 @@ public class RandomGenerator {
             activeDeviceIds.add(deviceId);
             log.info("Generated start event: {}", recordingEventService.startRecordingEvent(deviceId));
         }
-
     }
 }

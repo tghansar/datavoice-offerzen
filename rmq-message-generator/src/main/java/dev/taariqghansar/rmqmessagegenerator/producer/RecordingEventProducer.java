@@ -21,9 +21,9 @@ public class RecordingEventProducer {
     private final ObjectMapper objectMapper;
     private final RabbitMqProperties rabbitMqProperties;
 
-    public void send(RecordingDto recordingEvent) {
+    public void send(RecordingDto dto) {
         try {
-            byte[] body = objectMapper.writeValueAsBytes(recordingEvent);
+            byte[] body = objectMapper.writeValueAsBytes(dto);
             Message message = MessageBuilder
                     .withBody(body)
                     .setContentType(MessageProperties.CONTENT_TYPE_JSON)
