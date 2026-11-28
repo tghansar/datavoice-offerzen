@@ -68,7 +68,7 @@ public class RecordingSessionController {
         return recordingSessionService.getById(id);
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/device/{id}")
     @Operation(summary = "Get recording sessions for a device ID within the provided start and time parameters")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Matching recording sessions",
@@ -80,10 +80,10 @@ public class RecordingSessionController {
             @Parameter(description = "Device ID", example = "device-id-8")
             @PathVariable String id,
             @Parameter(description = "Inclusive start of the session start-time range",
-                    example = "2026-11-26T00:00:00Z")
+                    example = "2026-11-26T00:12:00Z")
             @RequestParam OffsetDateTime startTime,
             @Parameter(description = "Inclusive end of the session start-time range",
-                    example = "2026-11-27T00:00:00Z")
+                    example = "2026-11-27T00:12:45Z")
             @RequestParam OffsetDateTime endTime) {
         return recordingSessionService.getByDeviceIdAndPeriod(id, startTime, endTime);
     }

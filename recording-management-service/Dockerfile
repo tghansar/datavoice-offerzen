@@ -17,6 +17,7 @@ RUN --mount=type=cache,target=/root/.m2 \
 FROM eclipse-temurin:21-jre
 WORKDIR /app
 
+RUN mkdir -p /recordings && chown 10001:10001 /recordings
 COPY --from=build /workspace/target/recording-management-service-*.jar app.jar
 
 USER 10001

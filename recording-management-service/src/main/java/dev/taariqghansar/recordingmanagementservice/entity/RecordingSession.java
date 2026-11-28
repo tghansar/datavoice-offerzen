@@ -22,7 +22,6 @@ import java.time.OffsetDateTime;
 @Table(schema = "recording_management", name = "recording_session")
 @Entity
 public class RecordingSession {
-
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "recording_session_seq")
     @SequenceGenerator(
@@ -32,14 +31,9 @@ public class RecordingSession {
             allocationSize = 1
     )
     private Long id;
-
     private String eventType;
-
     private String deviceId;
-
     private Boolean isSessionActive;
-
     private OffsetDateTime startTime;
-
     private OffsetDateTime endTime;
 }

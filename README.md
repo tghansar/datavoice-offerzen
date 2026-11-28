@@ -23,3 +23,5 @@ http://localhost:8081/swagger-ui/index.html
 
 4) Access the following swagger ui:
 http://localhost:8082/swagger-ui/index.html
+
+Recording session timestamp files are written every second while a session is active. When running locally, the output directory defaults to `recording-management-service/recordings`; configure it with `RECORDING_SESSIONS_OUTPUT_DIRECTORY`. Docker Compose stores these files in the persistent `recording-files` volume mounted at `/recordings`.

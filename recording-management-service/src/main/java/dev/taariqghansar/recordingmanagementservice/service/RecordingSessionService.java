@@ -20,6 +20,7 @@ public class RecordingSessionService {
 
     private final RecordingSessionRepository recordingSessionRepository;
     private final RecordingSessionMapper recordingSessionMapper;
+    private final RecordingSessionFileWriter recordingSessionFileWriter;
 
     public RecordingSessionDto create(RecordingSessionDto recordingSessionDto) {
         var entity = recordingSessionMapper.toEntity(recordingSessionDto);
@@ -40,6 +41,7 @@ public class RecordingSessionService {
                 .startTime(startTime)
                 .build();
         recordingSessionRepository.save(entity);
+        recordingSessionFileWriter.startWriting(deviceId, startTime);
     }
 
     @Transactional
@@ -54,6 +56,7 @@ public class RecordingSessionService {
         entity.setIsSessionActive(false);
         entity.setEndTime(endTime);
         recordingSessionRepository.save(entity);
+        recordingSessionFileWriter.stopWriting(deviceId);
     }
 
     public List<RecordingSessionDto> getAll() {
