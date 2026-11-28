@@ -15,8 +15,8 @@ public class LocationGenerator {
 
     private static final Logger LOGGER = Logger.getLogger(LocationGenerator.class.getName());
     private static final int MAX_DEVICE_ID = 20;
-    private static final long MIN_SESSION_SECONDS = 30;
-    private static final long MAX_SESSION_SECONDS = 120;
+    private static final long MIN_SESSION_SECONDS = 1;
+    private static final long MAX_SESSION_SECONDS = 20;
     private static final double EARTH_METERS_PER_DEGREE = 111_320;
     private static final double MAX_STEP_METERS = 30;
 
@@ -27,7 +27,7 @@ public class LocationGenerator {
     private double latitude;
     private double longitude;
 
-    @Scheduled(fixedDelay = 10000)
+    @Scheduled(fixedDelay = 5000)
     public void generateRandomPing() {
         ThreadLocalRandom random = ThreadLocalRandom.current();
         long now = System.currentTimeMillis();
