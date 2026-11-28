@@ -10,6 +10,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.nio.file.Path;
 import java.time.OffsetDateTime;
 import java.util.List;
 
@@ -70,12 +71,9 @@ public class RecordingSessionService {
         return recordingSessionMapper.toDto(findById(id));
     }
 
-    public List<RecordingSessionDto> getByDeviceIdAndPeriod(
+    public List<Path> getRecordingFilesByDeviceIdAndPeriod(
             String deviceId, OffsetDateTime startTime, OffsetDateTime endTime) {
-        return recordingSessionRepository.findByDeviceIdAndStartTimeBetween(deviceId, startTime, endTime)
-                .stream()
-                .map(recordingSessionMapper::toDto)
-                .toList();
+        return recordingSessionFileWriter.findRecordingFiles(deviceId, startTime, endTime);
     }
 
     public RecordingSessionDto update(Long id, RecordingSessionDto dto) {

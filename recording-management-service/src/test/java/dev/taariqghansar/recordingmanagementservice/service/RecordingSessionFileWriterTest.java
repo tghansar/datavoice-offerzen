@@ -6,6 +6,7 @@ import org.junit.jupiter.api.io.TempDir;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.OffsetDateTime;
+import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -29,6 +30,12 @@ class RecordingSessionFileWriterTest {
 
             assertTrue(file.getFileName().toString().startsWith("device_one_"));
             assertEquals(startTime.toString(), Files.readAllLines(file).getFirst());
+            assertEquals(
+                    List.of(file),
+                    writer.findRecordingFiles("device/one", startTime.minusSeconds(1), startTime.plusSeconds(1))
+            );
+            assertTrue(writer.findRecordingFiles(
+                    "another-device", startTime.minusSeconds(1), startTime.plusSeconds(1)).isEmpty());
             waitForLineCount(file, 2);
 
             writer.stopWriting("device/one");

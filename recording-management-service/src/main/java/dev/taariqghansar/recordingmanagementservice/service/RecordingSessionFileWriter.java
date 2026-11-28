@@ -7,10 +7,13 @@ import org.springframework.stereotype.Component;
 
 import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.LinkOption;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.time.OffsetDateTime;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
@@ -72,6 +75,26 @@ public class RecordingSessionFileWriter {
         }
     }
 
+    public List<Path> findRecordingFiles(
+            String deviceId, OffsetDateTime startTime, OffsetDateTime endTime) {
+        if (!Files.isDirectory(outputDirectory)) {
+            return List.of();
+        }
+
+        String filePrefix = safeDeviceId(deviceId) + "_";
+        try (var files = Files.list(outputDirectory)) {
+            return files
+                    .filter(path -> Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS))
+                    .filter(path -> path.getFileName().toString().startsWith(filePrefix))
+                    .filter(path -> path.getFileName().toString().endsWith(".txt"))
+                    .filter(path -> isInPeriod(path, filePrefix, startTime, endTime))
+                    .toList();
+        } catch (IOException exception) {
+            throw new IllegalStateException(
+                    "Could not search recording files in " + outputDirectory, exception);
+        }
+    }
+
     @PreDestroy
     public void shutdown() {
         activeWriters.keySet().forEach(this::stopWriting);
@@ -79,8 +102,24 @@ public class RecordingSessionFileWriter {
     }
 
     private String fileName(String deviceId, OffsetDateTime startTime) {
-        String safeDeviceId = deviceId.replaceAll("[^A-Za-z0-9_-]", "_");
-        return safeDeviceId + "_" + FILE_TIMESTAMP_FORMAT.format(startTime) + ".txt";
+        return safeDeviceId(deviceId) + "_" + FILE_TIMESTAMP_FORMAT.format(startTime) + ".txt";
+    }
+
+    private String safeDeviceId(String deviceId) {
+        return deviceId.replaceAll("[^A-Za-z0-9_-]", "_");
+    }
+
+    private boolean isInPeriod(
+            Path file, String filePrefix, OffsetDateTime startTime, OffsetDateTime endTime) {
+        String fileName = file.getFileName().toString();
+        String timestamp = fileName.substring(filePrefix.length(), fileName.length() - ".txt".length());
+        try {
+            OffsetDateTime sessionStart = OffsetDateTime.parse(timestamp, FILE_TIMESTAMP_FORMAT);
+            return !sessionStart.isBefore(startTime) && !sessionStart.isAfter(endTime);
+        } catch (DateTimeParseException exception) {
+            log.warn("Skipping recording file with an invalid timestamp in its name: {}", file);
+            return false;
+        }
     }
 
     private final class WriterTask implements Runnable {
