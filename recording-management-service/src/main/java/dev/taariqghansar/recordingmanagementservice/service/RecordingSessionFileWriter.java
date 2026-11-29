@@ -24,7 +24,7 @@ import java.util.concurrent.TimeUnit;
 @Component
 public class RecordingSessionFileWriter {
 
-    private static final DateTimeFormatter FILE_TIMESTAMP_FORMAT = DateTimeFormatter.ofPattern("uuuuMMdd'T'HHmmss");
+    private static final DateTimeFormatter FILE_TIMESTAMP_FORMAT = DateTimeFormatter.ofPattern("uuuuMMdd'T'HHmmss.SSSSSSSSSxx");
     private final Path outputDirectory;
     private final ConcurrentHashMap<String, WriterTask> activeWriters = new ConcurrentHashMap<>();
     private final ScheduledExecutorService scheduler =

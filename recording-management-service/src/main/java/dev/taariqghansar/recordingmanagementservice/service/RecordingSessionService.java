@@ -39,7 +39,6 @@ public class RecordingSessionService {
             log.warn("Ignoring start event for device {} because a session is already active", deviceId);
             return;
         }
-        recordingSessionFileWriter.startWriting(deviceId, startTime);
         var entity = RecordingSession.builder()
                 .eventType("StartRecording")
                 .deviceId(deviceId)
@@ -47,6 +46,7 @@ public class RecordingSessionService {
                 .startTime(startTime)
                 .build();
         recordingSessionRepository.save(entity);
+        recordingSessionFileWriter.startWriting(deviceId, startTime);
     }
 
     @Transactional
