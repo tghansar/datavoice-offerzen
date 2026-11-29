@@ -7,6 +7,7 @@ public record RecordingSessionDto(
         String eventType,
         String deviceId,
         Boolean isSessionActive,
+        String callId,
         OffsetDateTime startTime,
         OffsetDateTime endTime
 ) {

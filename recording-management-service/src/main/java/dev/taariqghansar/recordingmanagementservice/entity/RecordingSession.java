@@ -34,6 +34,7 @@ public class RecordingSession {
     private String eventType;
     private String deviceId;
     private Boolean isSessionActive;
+    private String callId;
     private OffsetDateTime startTime;
     private OffsetDateTime endTime;
 }

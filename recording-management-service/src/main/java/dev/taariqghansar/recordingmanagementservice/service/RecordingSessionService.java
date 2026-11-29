@@ -13,11 +13,15 @@ import org.springframework.transaction.annotation.Transactional;
 import java.nio.file.Path;
 import java.time.OffsetDateTime;
 import java.util.List;
+import java.security.SecureRandom;
 
 @Slf4j
 @RequiredArgsConstructor
 @Service
 public class RecordingSessionService {
+
+    private static final String CALL_ID_CHARACTERS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    private static final SecureRandom RANDOM = new SecureRandom();
 
     private final RecordingSessionRepository recordingSessionRepository;
     private final RecordingSessionMapper recordingSessionMapper;
@@ -35,6 +39,7 @@ public class RecordingSessionService {
             log.warn("Ignoring start event for device {} because a session is already active", deviceId);
             return;
         }
+        recordingSessionFileWriter.startWriting(deviceId, startTime);
         var entity = RecordingSession.builder()
                 .eventType("StartRecording")
                 .deviceId(deviceId)
@@ -42,7 +47,6 @@ public class RecordingSessionService {
                 .startTime(startTime)
                 .build();
         recordingSessionRepository.save(entity);
-        recordingSessionFileWriter.startWriting(deviceId, startTime);
     }
 
     @Transactional
@@ -55,9 +59,21 @@ public class RecordingSessionService {
         var entity = activeSession.get();
         entity.setEventType("StopRecording");
         entity.setIsSessionActive(false);
+        entity.setCallId(generateCallId());
         entity.setEndTime(endTime);
-        recordingSessionRepository.save(entity);
         recordingSessionFileWriter.stopWriting(deviceId);
+    }
+
+    private String generateCallId() {
+        var callId = new StringBuilder(19);
+        callId.append("call-");
+        for (int i = 0; i < 12; i++) {
+            if (i == 4 || i == 8) {
+                callId.append('-');
+            }
+            callId.append(CALL_ID_CHARACTERS.charAt(RANDOM.nextInt(CALL_ID_CHARACTERS.length())));
+        }
+        return callId.toString();
     }
 
     public List<RecordingSessionDto> getAll() {

@@ -24,7 +24,7 @@ import java.util.concurrent.TimeUnit;
 @Component
 public class RecordingSessionFileWriter {
 
-    private static final DateTimeFormatter FILE_TIMESTAMP_FORMAT = DateTimeFormatter.ofPattern("uuuuMMdd'T'HHmmss.SSSSSSSSSxx");
+    private static final DateTimeFormatter FILE_TIMESTAMP_FORMAT = DateTimeFormatter.ofPattern("uuuuMMdd'T'HHmmss");
     private final Path outputDirectory;
     private final ConcurrentHashMap<String, WriterTask> activeWriters = new ConcurrentHashMap<>();
     private final ScheduledExecutorService scheduler =
@@ -43,7 +43,7 @@ public class RecordingSessionFileWriter {
             return;
         }
 
-        Path file = outputDirectory.resolve(fileName(deviceId, startTime));
+        Path file = outputDirectory.resolve(setFileName(deviceId, startTime));
         try {
             Files.createDirectories(outputDirectory);
             Files.writeString(file, startTime + System.lineSeparator(),
@@ -101,7 +101,7 @@ public class RecordingSessionFileWriter {
         scheduler.shutdownNow();
     }
 
-    private String fileName(String deviceId, OffsetDateTime startTime) {
+    private String setFileName(String deviceId, OffsetDateTime startTime) {
         return safeDeviceId(deviceId) + "_" + FILE_TIMESTAMP_FORMAT.format(startTime) + ".txt";
     }
 

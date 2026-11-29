@@ -10,6 +10,7 @@ CREATE TABLE recording_management.recording_session
     event_type VARCHAR(255),
     device_id  VARCHAR(255),
     is_session_active BOOLEAN,
+    call_id    VARCHAR(255),
     start_time TIMESTAMP WITH TIME ZONE,
     end_time   TIMESTAMP WITH TIME ZONE,
     CONSTRAINT recording_session_pkey PRIMARY KEY (id)
