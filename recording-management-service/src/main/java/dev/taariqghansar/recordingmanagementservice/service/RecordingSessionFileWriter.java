@@ -64,14 +64,14 @@ public class RecordingSessionFileWriter {
             }
             throw exception;
         }
-        log.info("Started writing recording timestamps to {}", file);
+        log.debug("Started writing recording timestamps to {}", file);
     }
 
     public synchronized void stopWriting(String deviceId) {
         WriterTask task = activeWriters.remove(deviceId);
         if (task != null) {
             task.stop();
-            log.info("Stopped writing recording timestamps for device {}", deviceId);
+            log.debug("Stopped writing recording timestamps for device {}", deviceId);
         }
     }
 

@@ -1,4 +1,4 @@
-package dev.taariqghansar.recordingmanagementservice.dto;
+package dev.taariqghansar.recordingmanagementservice.consumer.message;
 
 import java.time.OffsetDateTime;
 
@@ -7,5 +7,4 @@ public record RecordingEventMessage(
         String eventId,
         String deviceId,
         OffsetDateTime timestamp
-) {
-}
+) {}

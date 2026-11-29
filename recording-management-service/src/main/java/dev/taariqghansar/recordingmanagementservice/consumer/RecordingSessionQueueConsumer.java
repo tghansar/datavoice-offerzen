@@ -1,8 +1,9 @@
-package dev.taariqghansar.recordingmanagementservice.service;
+package dev.taariqghansar.recordingmanagementservice.consumer;
 
+import dev.taariqghansar.recordingmanagementservice.service.RecordingSessionService;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.ObjectMapper;
-import dev.taariqghansar.recordingmanagementservice.dto.RecordingEventMessage;
+import dev.taariqghansar.recordingmanagementservice.consumer.message.RecordingEventMessage;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.amqp.core.Message;
@@ -44,6 +45,6 @@ public class RecordingSessionQueueConsumer {
                     "Unsupported recording event type: " + event.eventType()
             );
         }
-        log.info("Processed {} event for device {}", event.eventType(), event.deviceId());
+        log.debug("Processed {} event for device {}", event.eventType(), event.deviceId());
     }
 }

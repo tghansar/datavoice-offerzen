@@ -2,18 +2,18 @@ package dev.taariqghansar.rmqmessagegenerator.service;
 
 import dev.taariqghansar.rmqmessagegenerator.dto.DeviceLocationDto;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
 import java.time.OffsetDateTime;
 import java.util.concurrent.ThreadLocalRandom;
-import java.util.logging.Logger;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class LocationGenerator {
 
-    private static final Logger LOGGER = Logger.getLogger(LocationGenerator.class.getName());
     private static final int MAX_DEVICE_ID = 20;
     private static final long MIN_SESSION_SECONDS = 1;
     private static final long MAX_SESSION_SECONDS = 20;
@@ -40,7 +40,7 @@ public class LocationGenerator {
 
         DeviceLocationDto ping = new DeviceLocationDto(latitude, longitude, currentDeviceId, OffsetDateTime.now());
         DeviceLocationDto publishedPing = locationPingService.publishLocation(ping);
-        LOGGER.info(() -> "Generated location ping: " + publishedPing);
+        log.info("Generated location ping: {}", publishedPing);
     }
 
     private void startNewSession(ThreadLocalRandom random, long now) {
