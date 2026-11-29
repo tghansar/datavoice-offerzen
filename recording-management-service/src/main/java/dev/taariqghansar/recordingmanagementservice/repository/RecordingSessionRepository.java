@@ -10,4 +10,6 @@ import java.util.Optional;
 public interface RecordingSessionRepository extends JpaRepository<RecordingSession, Long> {
 
     Optional<RecordingSession> findByDeviceIdAndIsSessionActiveTrue(String deviceId);
+
+    Optional<RecordingSession> findByCallId(String callId);
 }
