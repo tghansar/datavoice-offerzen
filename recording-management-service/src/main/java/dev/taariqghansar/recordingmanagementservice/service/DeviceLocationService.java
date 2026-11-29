@@ -5,8 +5,10 @@ import dev.taariqghansar.recordingmanagementservice.dto.DeviceLocationDto;
 import dev.taariqghansar.recordingmanagementservice.mapper.DeviceLocationMapper;
 import dev.taariqghansar.recordingmanagementservice.repository.DeviceLocationRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -37,5 +39,14 @@ public class DeviceLocationService {
                 .stream()
                 .map(deviceLocationMapper::toDto)
                 .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public DeviceLocationDto getLastKnownLocation(String deviceId) {
+        return deviceLocationRepository
+                .findFirstByDeviceIdOrderByTimestampDescIdDesc(deviceId)
+                .map(deviceLocationMapper::toDto)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "No device location found for device: " + deviceId));
     }
 }

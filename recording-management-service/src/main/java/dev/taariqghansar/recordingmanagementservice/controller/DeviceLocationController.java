@@ -8,6 +8,7 @@ import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -44,4 +45,18 @@ public class DeviceLocationController {
             @PathVariable String deviceId) {
         return deviceLocationService.getByDeviceId(deviceId);
     }
+
+    @GetMapping("/device/{deviceId}/last-known")
+    @Operation(summary = "Get a device's most recent location")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Last known device location",
+                    content = @Content(schema = @Schema(implementation = DeviceLocationDto.class))),
+            @ApiResponse(responseCode = "404", description = "No location found for the device")
+    })
+    public DeviceLocationDto getLastKnownLocation(
+            @Parameter(description = "Device ID", example = "device-id-8")
+            @PathVariable String deviceId) {
+        return deviceLocationService.getLastKnownLocation(deviceId);
+    }
+
 }
