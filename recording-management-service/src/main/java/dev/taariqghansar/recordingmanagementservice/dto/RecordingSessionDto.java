@@ -12,6 +12,5 @@ public record RecordingSessionDto(
         @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss")
         OffsetDateTime startTime,
         @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss")
-        OffsetDateTime endTime,
-        String speechContent
+        OffsetDateTime endTime
 ) {}
